@@ -43,9 +43,40 @@ if (matchMedia('(hover: hover)').matches) addEventListener('pointermove', (e) =>
 const header = document.getElementById('top');
 addEventListener('scroll', () => header.classList.toggle('on', scrollY > innerHeight * .5), { passive: true });
 
-// видео (оно без звука): играет, только пока карточка на экране
-const box = document.getElementById('nsVideo'), video = box.querySelector('video');
-new IntersectionObserver(([e]) => { e.isIntersecting ? video.play().catch(() => {}) : video.pause(); }, { threshold: .35 }).observe(box);
+// Оба ролика запускаются без звука, только пока видны. Звук и полный экран — в управлении плеером.
+// При уменьшенной анимации оставляем ручной запуск; скрытая вкладка не проигрывает видео.
+const projectVideos = document.querySelectorAll('.video video');
+const visibleVideos = new Set();
+const reduceVideoMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const resumeVideo = (video) => {
+  if (!document.hidden && !reduceVideoMotion.matches) video.play().catch(() => {});
+};
+const videoObserver = new IntersectionObserver((entries) => entries.forEach((entry) => {
+  const video = entry.target;
+  if (entry.isIntersecting && entry.intersectionRatio >= .35) {
+    visibleVideos.add(video);
+    resumeVideo(video);
+  } else {
+    visibleVideos.delete(video);
+    video.pause();
+  }
+}), { threshold: [0, .35] });
+projectVideos.forEach((video) => videoObserver.observe(video));
+const resumeAfterVisibility = new Set();
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    projectVideos.forEach((video) => {
+      if (!video.paused) resumeAfterVisibility.add(video);
+      video.pause();
+    });
+  } else {
+    resumeAfterVisibility.forEach((video) => { if (visibleVideos.has(video)) resumeVideo(video); });
+    resumeAfterVisibility.clear();
+  }
+});
+reduceVideoMotion.addEventListener('change', () => {
+  if (reduceVideoMotion.matches) projectVideos.forEach((video) => video.pause());
+});
 
 document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'скопировано ✓'; b.classList.add('ok'); setTimeout(() => { b.textContent = 'копировать'; b.classList.remove('ok'); }, 1600); } catch {}

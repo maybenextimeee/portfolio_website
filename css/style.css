@@ -186,11 +186,16 @@ a { color: inherit; text-decoration: none; }
 .principle p { margin-top: 18px; color: var(--muted); }
 
 /* ===== проекты ===== */
-.grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 18px; margin-top: 48px; }
-.card { position: relative; overflow: hidden; padding: 32px; border-radius: 34px; min-height: 300px; display: flex; flex-direction: column; justify-content: space-between; gap: 22px;
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 48px; }
+.card { position: relative; overflow: hidden; min-width: 0; padding: 32px; border-radius: 34px; display: flex; flex-direction: column; gap: 22px;
   transition: transform .6s var(--ease), box-shadow .6s; }
 .card:hover { transform: translateY(-6px); }
-.card:nth-child(1) { grid-row: span 2; }
+.card-featured .project-info { flex: 1; display: flex; flex-direction: column; }
+.card-featured .foot { margin-top: auto; padding-top: 22px; }
+.card-featured .tag { flex-basis: 100%; }
+.card-compact { grid-column: 1 / -1; }
+.project-summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 32px; }
+.card-compact .foot { margin-top: 0; flex-direction: column; align-items: flex-end; gap: 12px; }
 /* сияние в углу карточки — мягкий градиент на весь блок, а не размытый круг: круг Safari во время анимации появления
    обрезал прямоугольником, и в правом верхнем углу мелькал острый угол */
 .card::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: var(--orb);
@@ -202,8 +207,8 @@ a { color: inherit; text-decoration: none; }
 .meta { display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 700; color: var(--muted); }
 .st { padding: 5px 12px; border-radius: 999px; background: var(--glass-2); border: 1px solid var(--glass-line); color: var(--ink); font-weight: 600; font-size: 13px; }
 .card h3 { font-size: clamp(32px, 3.4vw, 48px); line-height: 1; font-weight: 800; letter-spacing: -.05em; }
-.card:nth-child(1) h3 { font-size: clamp(40px, 4.4vw, 64px); }
 .card p { margin-top: 12px; color: var(--muted); font-size: 16px; max-width: 46ch; }
+.card-compact p { max-width: 60ch; }
 .card p.note { margin-top: 8px; font-size: 14px; opacity: .85; }
 .foot { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 18px; font-size: 14px; }
 .tag { color: var(--muted); }
@@ -254,12 +259,18 @@ footer span:last-child { text-align: right; }
   .top nav { display: none; } .top { gap: 14px; left: 18px; translate: none; }
   .hero, .wrap { padding-left: 20px; padding-right: 20px; }
   .about, .grid { grid-template-columns: 1fr; }
-  .card:nth-child(1) { grid-row: auto; }
+  .project-summary { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .card-compact .foot { flex-direction: row; align-items: center; }
   .strip { height: 270px; } .pol { width: 136px; } .pol:nth-child(2) { left: 30%; }
   .nums { gap: 8px; grid-template-columns: repeat(3, minmax(0, 1fr)); } .ncard { padding: 20px 12px; border-radius: 22px; } .num, .numrow { font-size: 44px; } .numrow .num { font-size: 1em; } .ncard span.cap { font-size: 12px; line-height: 1.45; overflow-wrap: anywhere; }
   .sheet { padding: 26px; }
   .contact-card { padding: 64px 20px 56px; border-radius: 30px; } .contact-card .h2 { font-size: min(38px, 8.8vw); }
   footer { grid-template-columns: 1fr; justify-items: center; gap: 10px; padding: 10px 20px 50px; text-align: center; } footer span:last-child { text-align: center; } .totop { order: -1; margin-bottom: 10px; }
+}
+@media (max-width: 480px) {
+  .card { padding: 24px; border-radius: 28px; gap: 20px; }
+  .card h3 { font-size: clamp(28px, 7.5vw, 36px); }
+  .video { border-radius: 18px; }
 }
 /* телефоны и планшеты: стекло без размытия того, что под ним (небо и так мягкое — на вид почти без разницы),
    и появление блоков без blur — иначе на прокрутке у проектов всё дёргалось */

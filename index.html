@@ -27,6 +27,15 @@
   <link rel="icon" href="favicon.ico" sizes="48x48">
   <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <!-- При обновлении убираем метку раздела из адреса. Обычные переходы по якорям сохраняются. -->
+  <script>
+    (() => {
+      const navigation = performance.getEntriesByType('navigation')[0];
+      if (navigation?.type === 'reload' && location.hash) {
+        history.replaceState(history.state, '', location.href.split('#')[0]);
+      }
+    })();
+  </script>
   <!-- тема ставится до отрисовки, чтобы не было вспышки: по умолчанию тёмная, светлая — если посетитель её выбрал -->
   <script>
     (() => { let t = null; try { t = localStorage.getItem('theme'); } catch {} const r = document.documentElement; r.dataset.theme = t === 'light' ? 'light' : 'dark'; r.classList.add('js'); if (t === 'light') document.querySelector('meta[name=theme-color]').content = '#e4e8fb'; })();
@@ -98,13 +107,13 @@
 
   <section class="wrap" id="projects">
     <div data-play><div class="label rv">Проекты</div><h2 class="h2 rv" style="--d:.05s">Над чем <span class="hl">работаю</span></h2></div>
-    <div class="grid" data-play>
-      <article class="card glass-card rv" style="--c:#a99bff">
+    <div class="grid">
+      <article class="card card-featured glass-card rv" style="--c:#a99bff" data-play>
         <div class="meta"><span>01</span><span class="st">В разработке</span></div>
         <div class="video" id="nsVideo">
-          <video src="video/night-survivors-ru.mp4" muted loop playsinline preload="metadata"></video>
+          <video src="video/night-survivors-ru.mp4" poster="img/night-survivors-poster.jpg" muted loop playsinline controls preload="metadata" aria-label="Промо-видео Night Survivors"></video>
         </div>
-        <div><h3>Night Survivors</h3><p>Браузерная игра на HTML5 и JavaScript. Запускается прямо в браузере — без установки и регистрации.</p>
+        <div class="project-info"><h3>Night Survivors</h3><p>Браузерная игра на HTML5 и JavaScript. Запускается прямо в браузере — без установки и регистрации.</p>
           <p class="note">(Релиз ожидается на Яндекс Играх — пока откладывается из-за проблем с серверами Яндекса.)</p>
           <div class="foot">
             <a class="go play-btn" href="https://maybenextimeee.github.io/Night_survivors/" target="_blank" rel="noopener">▶ Играть</a>
@@ -112,20 +121,24 @@
             <span class="tag">HTML5 · JavaScript</span>
           </div></div>
       </article>
-      <article class="card glass-card rv" style="--c:#8fa8ff; --d:.1s">
-        <div class="meta"><span>02</span><span class="st">В разработке</span></div>
-        <div><h3>Session Controller</h3><p>Приложение для Windows: при выключении компьютера само выходит из всех твоих аккаунтов — GitHub, Google, Яндекс и других. Для общих компьютеров.</p>
-          <div class="foot"><a class="go gh" href="https://github.com/maybenextimeee/session_controller" target="_blank" rel="noopener">GitHub</a><span class="tag">Windows · Безопасность</span></div></div>
+      <article class="card card-featured glass-card rv" style="--c:#8fa8ff; --d:.1s" data-play>
+        <div class="meta"><span>02</span><span class="st">Готово</span></div>
+        <div class="video">
+          <video src="video/session-controller.mp4" poster="img/session-controller-poster.jpg" muted loop playsinline controls preload="metadata" aria-label="Демонстрация Session Controller"></video>
+        </div>
+        <div class="project-info"><h3>Session Controller</h3><p>Приложение для работы за общим компьютером. Начни сессию, а после работы заверши её — выбранные программы вернутся к состоянию до её начала.</p>
+          <div class="foot">
+            <a class="go play-btn" href="https://github.com/maybenextimeee/session_controller/releases/latest" target="_blank" rel="noopener">Скачать для Windows</a>
+            <a class="go gh" href="https://github.com/maybenextimeee/session_controller" target="_blank" rel="noopener">GitHub</a>
+            <span class="tag">Windows 10 / 11</span>
+          </div></div>
       </article>
-      <article class="card glass-card rv" style="--c:#8fd6d0; --d:.2s">
+      <article class="card card-compact glass-card rv" style="--c:#8fd6d0" data-play>
         <div class="meta"><span>03</span><span class="st">Готово</span></div>
-        <div><h3>Это портфолио</h3><p>Одностраничный сайт на чистом HTML/CSS/JS. Свой домен, DNS, деплой — полный цикл от кода до продакшена.</p>
-          <div class="foot"><a class="go gh" href="https://github.com/maybenextimeee/portfolio_website" target="_blank" rel="noopener">GitHub</a><span class="tag">HTML · CSS · JS · GitHub Pages</span></div></div>
-      </article>
-      <article class="card glass-card rv" style="--c:#9cc0f0; --d:.15s; grid-column: 1 / -1; min-height: 220px">
-        <div class="meta"><span>04</span><span class="st">Запланирован</span></div>
-        <div><h3>Сокращатель ссылок</h3><p>REST API на FastAPI + PostgreSQL: короткие ссылки, редиректы, статистика переходов по дням и устройствам, Swagger-документация.</p>
-          <div class="foot"><span class="tag">FastAPI · PostgreSQL · REST</span></div></div>
+        <div class="project-summary">
+          <div><h3>Это портфолио</h3><p>Одностраничный сайт на чистом HTML/CSS/JS. Свой домен, DNS, деплой — полный цикл от кода до продакшена.</p></div>
+          <div class="foot"><a class="go gh" href="https://github.com/maybenextimeee/portfolio_website" target="_blank" rel="noopener">GitHub</a><span class="tag">HTML · CSS · JS · GitHub Pages</span></div>
+        </div>
       </article>
     </div>
   </section>

@@ -4,6 +4,8 @@
 
 **Сайт:** [maybenextime.ru](https://www.maybenextime.ru)
 
+[![Первый экран портфолио с именем Даня](img/readme-home.png)](https://www.maybenextime.ru)
+
 ## Что на сайте
 
 - Тёмная тема по умолчанию и светлая по кнопке, выбор запоминается
@@ -18,7 +20,6 @@
 
 - HTML + CSS + JavaScript, без фреймворков и конструкторов
 - Шрифт Manrope, лежит локально (woff2), без Google Fonts
-- Хостинг: GitHub Pages, свой домен
 
 ## Структура
 
@@ -32,7 +33,7 @@ portfolio/
 │   ├── play.js           — анимации появления блоков
 │   └── lightbox.js       — просмотр фото на весь экран
 ├── fonts/                — Manrope (кириллица и латиница)
-├── img/                  — фото и обложки видео
+├── img/                  — фото, обложки видео и скриншот для README
 ├── video/                — видео Night Survivors и Session Controller
 ├── favicon.ico           — иконка вкладки (16, 32, 48)
 ├── icon-192.png          — иконка побольше (Android, поисковики)
@@ -42,24 +43,7 @@ portfolio/
 └── .nojekyll             — отключает Jekyll, сайт отдаётся как есть
 ```
 
-## Запуск локально
-
-Сайт статический, сборка не нужна. Если открыть `index.html` просто файлом, браузер может
-не подхватить шрифты, поэтому лучше через локальный сервер:
-
-```bash
-python -m http.server 5500
-```
-
-и открыть http://localhost:5500.
-
 ## Деплой
 
-Каждый push в ветку `main` сам выкладывается на GitHub Pages
-(Settings → Pages → Deploy from a branch: `main`, `/`), HTTPS включён.
-
-Домен куплен на reg.ru, DNS держит Cloudflare (записи в режиме DNS only, без прокси):
-`A @` → адреса GitHub Pages, `CNAME www` → `maybenextimeee.github.io`.
-
-Раньше сайт жил на Vercel, но у многих российских провайдеров Vercel виснет без VPN,
-а GitHub Pages открывается нормально.
+Сайт раньше размещался на Vercel, сейчас хостится на GitHub Pages. Изменения в ветке `main` публикуются автоматически.
+Домен личный, DNS-серверы полностью на Cloudflare.
